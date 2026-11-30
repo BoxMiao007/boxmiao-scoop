@@ -90,7 +90,7 @@ scoop uninstall cloakbrowser
 
 | 应用 | 说明 |
 |------|------|
-| [ActivityWatch](https://activitywatch.net/) | 开源、本地优先的自动时间追踪工具（Tauri 版）：记录前台应用与窗口标题、区分 AFK，提供时间线与统计 |
+| [Global Software Timer](https://github.com/Awes0meE/Global-Software-Timer) | Windows 屏幕使用时间工具：后台常驻自动记录每个软件的使用时长，数据只存本地，不联网、不登录、零遥测 |
 | [Kojoo Mail](https://mail.songxxai.com/kojoomail/) | 所有邮箱，一个收件箱：多邮箱统一收件箱与 AI 摘要、待办、起草、翻译的本地优先桌面邮件客户端 |
 | [STranslate](https://stranslate.zggsong.com) | 基于 WPF 的开箱即用翻译与 OCR 工具，支持划词翻译、截图识别与插件扩展 |
 
