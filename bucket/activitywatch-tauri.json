@@ -6,9 +6,9 @@
     "license": "MPL-2.0",
     "notes": [
         "依赖 Microsoft Edge WebView2 Runtime（Windows 11 通常已内置）。",
-        "数据保存在 %LOCALAPPDATA%\\activitywatch 与 %LOCALAPPDATA%\\net.activitywatch.tauri（WebView2 缓存）。",
-        "首次运行会写入开机自启动项 aw-tauri，指向 Scoop 的 current 版本目录；卸载前请在设置中关闭自启动，或卸载后手动删除该启动项。",
-        "请用 scoop update activitywatch-tauri 升级；上游自带的应用内更新可能与 Scoop 的版本管理冲突。"
+        "数据保存在 %LOCALAPPDATA%\\activitywatch 与 %LOCALAPPDATA%\\net.activitywatch.tauri（WebView2 缓存），卸载不会自动删除。",
+        "默认不开启开机自启；需要后台常驻请在应用设置中开启，会写入 HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\aw-tauri。",
+        "请用 scoop update activitywatch-tauri 升级；应用内自动更新可能与 Scoop 的版本管理冲突，建议在设置中关闭。"
     ],
     "architecture": {
         "64bit": {
