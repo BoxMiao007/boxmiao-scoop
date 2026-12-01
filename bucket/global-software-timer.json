@@ -1,23 +1,21 @@
 {
-    "##": "上游是 Tauri + NSIS 安装包；用 #/dl.7z 让 Scoop 直接解开 NSIS 外壳，取出 global-software-timer.exe，再清掉安装器残留。",
-    "version": "0.4.11",
-    "description": "Windows 屏幕使用时间工具：后台常驻，自动记录每个软件的使用时长，数据只存本地，不联网、不登录、零遥测",
-    "homepage": "https://github.com/Awes0meE/Global-Software-Timer",
+    "##": "fork 构建（BoxMiao007/Global-Software-Timer），上游 v0.4.11 + 轻量模式；资产是便携 zip，解压即得 global-software-timer.exe。",
+    "version": "0.4.12",
+    "description": "Windows 屏幕使用时间工具：后台常驻，自动记录每个软件的使用时长，数据只存本地，不联网、不登录、零遥测（fork：含轻量模式）",
+    "homepage": "https://github.com/BoxMiao007/Global-Software-Timer",
     "license": "GPL-3.0",
     "notes": [
+        "fork 构建：设置 → 运行 → 轻量模式，开启后关闭窗口会释放 WebView2（托盘仅剩采集进程，约 44 MB）。",
         "数据保存在 %APPDATA%\\com.globalsoftwaretimer.app 与 %LOCALAPPDATA%\\com.globalsoftwaretimer.app，卸载不会自动删除。",
         "首次运行会写入开机自启动项 HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Global Software Timer，本清单卸载时会移除。",
-        "请用 scoop update global-software-timer 升级；应用内“检查更新”会安装到 Scoop 之外，建议不要使用。"
+        "请用 scoop update global-software-timer 升级；应用内“检查更新”指向上游，会安装到 Scoop 之外，建议不要使用。"
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Awes0meE/Global-Software-Timer/releases/download/v0.4.11/Global.Software.Timer_0.4.11_x64-setup.exe#/dl.7z",
-            "hash": "26db2f398426fae75fecf2f57435025e2bc6866268aa1024b425d44be34aad56"
+            "url": "https://github.com/BoxMiao007/Global-Software-Timer/releases/download/v0.4.12/global-software-timer_0.4.12_x64.zip",
+            "hash": "6d8af7ce71db650723be1ccd42885bf96787046b7fe504e540d1bebedda65c0d"
         }
     },
-    "post_install": [
-        "Get-ChildItem -LiteralPath $dir -Force | Where-Object { $_.Name -eq '$PLUGINSDIR' -or $_.Name -eq 'uninstall.exe' } | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue"
-    ],
     "shortcuts": [
         [
             "global-software-timer.exe",
@@ -28,12 +26,12 @@
         "script": "Remove-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run' -Name 'Global Software Timer' -ErrorAction SilentlyContinue"
     },
     "checkver": {
-        "github": "https://github.com/Awes0meE/Global-Software-Timer"
+        "github": "https://github.com/BoxMiao007/Global-Software-Timer"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/Awes0meE/Global-Software-Timer/releases/download/v$version/Global.Software.Timer_$version_x64-setup.exe#/dl.7z"
+                "url": "https://github.com/BoxMiao007/Global-Software-Timer/releases/download/v$version/global-software-timer_$version_x64.zip"
             }
         }
     }
