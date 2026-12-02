@@ -51,6 +51,7 @@ scoop uninstall cloakbrowser
 | [NodeCloak](https://nodecloak.com) | 独立浏览器工作空间，为每个副本单独配置代理、语言与隐私选项，并启动 Claude Code、Codex、Gemini 终端 |
 | [OpenBot](https://openbot.run/) | 本地优先的持久化 AI 智能体桌面工作台，支持 Codex、Claude Code、Grok 等 Agent 协作、任务队列、文件传输与内置浏览器控制 |
 | [OpenCode Desktop](https://opencode.ai) | 开源 AI 编程智能体 OpenCode 的桌面客户端 |
+| [Paseo](https://paseo.sh) | 从桌面与手机统筹调度多个编码 Agent 的桌面工作台 |
 | [Token Monitor](https://github.com/Javis603/token-monitor) | 本地优先的桌面小组件，汇总 40 余个 AI 编程工具的 Token 用量、费用与额度 |
 | [ZCode](https://zcode.z.ai) | Z.ai 出品的 AI 编程助手桌面客户端 |
 | [zcode-switch](https://github.com/wjsqqj/zcode-switch) | 在多个 ZCode 账号之间一键切换：额度展示、活动领取与加密导入导出 |
