@@ -1,6 +1,6 @@
 {
     "##": "上游是 Tauri 2 的 NSIS 安装器：7z 解开外壳后直接得到 kojoomail.exe，内部没有 app-64.7z，不需要二次解包；也没有 resources/app-update.yml（Tauri 更新配置编译在二进制里）。",
-    "version": "0.3.6",
+    "version": "0.3.7",
     "description": "所有邮箱，一个收件箱：多邮箱统一收件箱与 AI 摘要、待办、起草、翻译的本地优先桌面邮件客户端",
     "homepage": "https://mail.songxxai.com/kojoomail/",
     "license": "AGPL-3.0-only",
@@ -10,8 +10,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ekoouu/kojoomail/releases/download/v0.3.6/KojooMail_0.3.6_x64-setup.exe#/dl.7z",
-            "hash": "d3df4bae29541ba844a649f1e4130ceb87c7f73422398404d0eb123e3bf8f5b4"
+            "url": "https://github.com/ekoouu/kojoomail/releases/download/v0.3.7/KojooMail_0.3.7_x64-setup.exe#/dl.7z",
+            "hash": "5aa591a79ff07d9600e839aa07043041f6894db3bb590ac6c0498f519a598ca1"
         }
     },
     "post_install": "Remove-Item \"$dir\\`$*\", \"$dir\\Uninstall*\" -Recurse -Force",
