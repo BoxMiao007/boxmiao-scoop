@@ -1,13 +1,13 @@
 {
     "##": "checkver 使用 releases 页面而非 releases.atom：上游会先打 git tag 再发版，atom feed 会把仅有 tag、尚未发布的版本（如 v2.2.7）也列出来，导致 autoupdate 去下载 opencode.ai 上还不存在的二进制而 404。releases 页面只列已正式发布的版本。下载源 opencode.ai/files/bin/$version/ 与 GitHub release 资产是同一文件（v2.2.6 的 digest 与清单 hash 一致），且该域名比 GitHub release 下载稳定。",
-    "version": "2.4.6",
+    "version": "2.5.0",
     "description": "Desktop app for OpenCode, the open source AI coding agent",
     "homepage": "https://opencode.ai",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://opencode.ai/files/bin/2.4.6/opencode-desktop-win-x64.exe#/dl.7z",
-            "hash": "20f979e4451d8cf7077875a6dcb88c0b73b3083636ff5ef9d3902ed97abde75d",
+            "url": "https://opencode.ai/files/bin/2.5.0/opencode-desktop-win-x64.exe#/dl.7z",
+            "hash": "71892e4272629e03dad663fa2ef412d57a672e94b357e9f2b685785c6e2af850",
             "pre_install": "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\""
         }
     },
