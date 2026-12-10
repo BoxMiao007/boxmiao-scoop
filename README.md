@@ -84,6 +84,7 @@ scoop uninstall cloakbrowser
 | 应用 | 说明 |
 |------|------|
 | [Argus](https://argustask.com) | 快速、现代、信息丰富的 Windows 任务管理器，Rust 原生 + GPU 绘制，展示进程、性能、服务、启动项与网络连接 |
+| [Pulse](https://github.com/jimmgreen/pulse) | 现代 Windows 文件管理器：多窗格工作区、拼音与全文搜索、丰富预览、批量重命名，并带先给方案再确认的 AI 助手 |
 | [VProxy](https://github.com/mateo-ki/vproxy) | Rust + egui 编写的跨平台代理工作站：采集订阅、解析节点，驱动 Mihomo/sing-box/VP-Core/Xray 等六大内核实测可用性与延迟 |
 
 ### 效率与办公
