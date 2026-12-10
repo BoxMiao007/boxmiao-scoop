@@ -1,11 +1,12 @@
 {
-    "##": "上游自 1.0.58 起只提供安装器，无便携 ZIP。用安装器自带的 /PULSETEST 用户级静默模式装到 $dir：该模式不提权、不装索引服务/计划任务、不接管右键菜单和默认文件管理器，只释放完整程序与 HKCU 卸载项；实测安装与卸载均正常（退出码 0，目录清空）。",
+    "##": "上游自 1.0.58 起只提供安装器。用 /PULSETEST 用户级静默模式装到 $dir：不提权、不装索引服务/计划任务、不接管右键与默认文件管理器。注意 Scoop 的 current 是指向版本目录的 junction，而上游根启动器 pulse.exe 解析启动包时拒绝重解析点（InstallDirectory 阶段返回 ERROR_NOT_SUPPORTED），故 pre_install 生成 pulse-launch.cmd，从真实版本目录启动启动器；bin/shortcuts 指向该脚本。",
     "version": "1.0.62",
     "description": "现代 Windows 文件管理器：多窗格工作区、拼音与全文搜索、丰富预览、标签与批量重命名，并带先给方案再确认的 AI 助手",
     "homepage": "https://github.com/jimmgreen/pulse",
     "license": "Apache-2.0",
     "notes": [
         "以用户级静默模式安装，不注册系统服务、开机启动和右键/默认文件管理器集成；需要这些功能时请在 Pulse 设置中自行开启。",
+        "因 Scoop 的 current 是 junction，清单用 pulse-launch.cmd 从真实版本目录启动 Pulse；请从开始菜单或 pulse 命令启动。",
         "应用内自动更新面向标准安装，对 Scoop 副本无效；请关闭自动检查更新，改用 scoop update pulse 升级。",
         "设置、缓存与索引数据位于 %LOCALAPPDATA%\\Pulse 和 %ProgramData%\\Pulse，卸载时保留。"
     ],
@@ -15,17 +16,28 @@
             "hash": "951b5d2a88418965638189da08a2d8fb17e53fc5a5298f4be8e5e49ed1a9e117"
         }
     },
+    "pre_install": [
+        "$lines = @('@echo off', ('start \"\" \"' + $dir + '\\pulse.exe\" %*'))",
+        "Set-Content -LiteralPath (Join-Path $dir 'pulse-launch.cmd') -Value $lines -Encoding ascii"
+    ],
     "installer": {
         "args": "/PULSETEST /VERYSILENT /SUPPRESSMSGBOXES /NORESTART \"/DIR=$dir\""
     },
     "uninstaller": {
         "script": "Set-Location $env:TEMP; & \"$dir\\uninstall.exe\" /PULSETEST /VERYSILENT /SUPPRESSMSGBOXES /NORESTART | Out-Null"
     },
-    "bin": "pulse.exe",
+    "bin": [
+        [
+            "pulse-launch.cmd",
+            "pulse"
+        ]
+    ],
     "shortcuts": [
         [
-            "pulse.exe",
-            "Pulse"
+            "pulse-launch.cmd",
+            "Pulse",
+            "",
+            "pulse.exe"
         ]
     ],
     "checkver": {
