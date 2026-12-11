@@ -1,16 +1,16 @@
 {
-    "version": "0.24.5",
+    "version": "0.24.6",
     "description": "开源、纯 Rust 重写的 Photoshop 替代品，支持图层、蒙版、调整图层、文字与真实 PSD 文件",
     "homepage": "https://getartcraft.com/apps/photocraft",
     "license": "MIT OR Apache-2.0",
     "notes": "便携版：PhotoCraftData 目录（配置、画笔预设、崩溃恢复自动保存）已由 Scoop 持久化，升级不会丢失；删除目录里的 portable.txt 会改用 %APPDATA%\\Photocraft。当前为早期 alpha 版本。",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/storytold/photocraft/releases/download/v0.24.5/photocraft-0.24.5-windows-x64-portable.zip",
-            "hash": "91c88553dc360916a10bb02d0851c8a8761b8498e43813146485bfe165309d0a"
+            "url": "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-windows-x64-portable.zip",
+            "hash": "1ea07afe59fc0e750f3d6bc529fce1834fe36f7985e214e160e84cbe6300b5eb"
         }
     },
-    "extract_dir": "photocraft-0.24.5-windows-x64-portable",
+    "extract_dir": "photocraft-0.24.6-windows-x64-portable",
     "bin": "photocraft-cli.exe",
     "shortcuts": [
         [
