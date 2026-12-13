@@ -1,13 +1,13 @@
 {
-    "version": "0.3.13",
+    "version": "0.4.0",
     "description": "开源跨平台数字资产管理软件，面向游戏美术、影视后期与平面/动态图形设计",
     "homepage": "https://serpent.dolag.work",
     "license": "MIT",
     "notes": "便携版。未签名版本首次运行可能触发 SmartScreen，选择「更多信息 → 仍要运行」。",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/dolag233/Serpent/releases/download/v0.3.13/Serpent-win-x86-64-0.3.13-portable.zip",
-            "hash": "3ef3f13cc399c50506ca94817a972c27e570de96e3cc880c413e8a31b2ee9c1c"
+            "url": "https://github.com/dolag233/Serpent/releases/download/v0.4.0/Serpent-win-x86-64-0.4.0-portable.zip",
+            "hash": "542c097bcc0c9ed8db7fb9de884f95fd61f26250ab3d418dacb2039a0915eebd"
         }
     },
     "bin": "Serpent.exe",
