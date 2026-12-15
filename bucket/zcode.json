@@ -1,13 +1,13 @@
 {
     "##": "上游不在 GitHub 发版，版本信息来自 zcode.z.ai 的更新清单接口（桌面端自己用的那个）：channel=1 稳定版、channel=3 预览版，某些版本会先在预览通道出现（如 3.17.1）。checkver 读该接口的稳定通道，不再抓会滞后的官网营销页；hash 取自版本级 latest.yml，上游只提供 sha512。",
-    "version": "4.2.0",
+    "version": "4.2.1",
     "description": "Z.ai 出品的 AI 编程助手桌面客户端",
     "homepage": "https://zcode.z.ai",
     "license": "Proprietary",
     "architecture": {
         "64bit": {
-            "url": "https://cdn-zcode.z.ai/zcode/electron/releases/4.2.0/windows-x64/ZCode-4.2.0-win-x64.exe#/dl.7z",
-            "hash": "sha512:996d06d881da3f89ce5c707fe6c632a3fa467919cc91abcf16638e8e63a478c3bfed17b7e6b9e70f10746cfa16772f2b7d9617c55e2c3e3714b3879856c29585"
+            "url": "https://cdn-zcode.z.ai/zcode/electron/releases/4.2.1/windows-x64/ZCode-4.2.1-win-x64.exe#/dl.7z",
+            "hash": "sha512:955037f461665992dff3e7efa491fd170b03d6fc1abdc633dceb185820aaa1f5c74dbc8baa5612d170d4b9ae29e9f420fe287c7e6215d1d812f98efa0a984337"
         }
     },
     "installer": {
