@@ -1,6 +1,6 @@
 {
     "##": "上游便携版靠程序目录中的 nyaterm-portable 标记文件启用便携模式，设置、会话与密钥都存放在同目录的 data 子目录。不能用 extract_dir 展开：包根目录 NyaTerm-portable 与标记文件 nyaterm-portable 仅大小写不同，Scoop 展开时用 robocopy 把子目录内容上移，会因同名冲突把标记文件留在子目录，程序于是按非便携模式运行。因此保留 NyaTerm-portable 这一层，persist 其 data，快捷方式也带上该目录。",
-    "version": "2.1.2",
+    "version": "2.1.3",
     "description": "现代远程终端工作区，集成 SSH、Telnet、串口、SFTP、RDP/VNC 会话、隧道与内置 AI 助手",
     "homepage": "https://nyaterm.app",
     "license": "Apache-2.0",
@@ -11,8 +11,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/nyakang/nyaterm/releases/download/v2.1.2/NyaTerm_2.1.2_windows_x64_portable.zip",
-            "hash": "d99cd188ffb9d31dd0a7cda9ab084d471547882f43688144ffaaa1354158ec1a"
+            "url": "https://github.com/nyakang/nyaterm/releases/download/v2.1.3/NyaTerm_2.1.3_windows_x64_portable.zip",
+            "hash": "42010ad38552aec5abb479e6c7bbc28ea92c8be32844dce75e50a41c8cb48dca"
         }
     },
     "persist": "NyaTerm-portable\\data",
