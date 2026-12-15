@@ -1,6 +1,6 @@
 {
     "##": "上游自 1.0.58 起只提供安装器。用 /PULSETEST 用户级静默模式装到 $dir：不提权、不装索引服务/计划任务、不接管右键与默认文件管理器。注意 Scoop 的 current 是指向版本目录的 junction，而上游根启动器 pulse.exe 解析启动包时拒绝重解析点（InstallDirectory 阶段返回 ERROR_NOT_SUPPORTED），故 pre_install 生成 pulse-launch.cmd，从真实版本目录启动启动器；bin/shortcuts 指向该脚本。",
-    "version": "1.0.62",
+    "version": "1.0.64",
     "description": "现代 Windows 文件管理器：多窗格工作区、拼音与全文搜索、丰富预览、标签与批量重命名，并带先给方案再确认的 AI 助手",
     "homepage": "https://github.com/jimmgreen/pulse",
     "license": "Apache-2.0",
@@ -12,8 +12,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/jimmgreen/pulse/releases/download/v1.0.62/PulseSetup-1.0.62.exe",
-            "hash": "951b5d2a88418965638189da08a2d8fb17e53fc5a5298f4be8e5e49ed1a9e117"
+            "url": "https://github.com/jimmgreen/pulse/releases/download/v1.0.64/PulseSetup-1.0.64.exe",
+            "hash": "7f7c78a87178ea54b7ba20e95a5d4464079ef0538b8d2affc7f7ae5214200d2d"
         }
     },
     "pre_install": [
