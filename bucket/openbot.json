@@ -33,7 +33,7 @@
         ]
     ],
     "checkver": {
-        "github": "https://github.com/nightly-labs/openbot"
+        "github": "https://github.com/openbot-hub/openbot"
     },
     "autoupdate": {
         "architecture": {
