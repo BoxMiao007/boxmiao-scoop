@@ -1,0 +1,39 @@
+{
+    "##": "基于上游官方 scoop-bucket 清单（t8y2/scoop-bucket/motty.json）：用便携 zip，motty-data 由 Scoop persist 跨版本保留；按本仓库规范仅保留 x64，并补 bin 便于从命令行启动。",
+    "version": "0.4.91",
+    "description": "原生 SSH 客户端：终端、SFTP、端口转发、VNC/RDP 与 AI 助手共用同一窗口，Go + Viva 构建，无 WebView",
+    "homepage": "https://motty.page",
+    "license": "Apache-2.0",
+    "notes": [
+        "主机、设置与已保存密码保存在 Scoop persist 的 motty-data 文件夹；升级请用 scoop update motty。",
+        "密码保险库密钥 vault.key 位于 motty-data，能复制该文件夹的人即可读取已保存密码，请妥善保管。"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/t8y2/motty/releases/download/v0.4.91/motty-0.4.91-windows-amd64.zip",
+            "hash": "ceb92a808a52bc1ea97a2070316c207974912802752955f87c2a8c6f3ae94ed4"
+        }
+    },
+    "bin": "motty.exe",
+    "shortcuts": [
+        [
+            "motty.exe",
+            "Motty"
+        ]
+    ],
+    "persist": "motty-data",
+    "checkver": {
+        "github": "https://github.com/t8y2/motty"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/t8y2/motty/releases/download/v$version/motty-$version-windows-amd64.zip"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/t8y2/motty/releases/download/v$version/SHA256SUMS",
+            "find": "$basename"
+        }
+    }
+}

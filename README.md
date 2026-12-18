@@ -59,6 +59,7 @@ scoop uninstall cloakbrowser
 
 | 应用 | 说明 |
 |------|------|
+| [Motty](https://motty.page) | 原生 SSH 客户端：终端、SFTP、端口转发、VNC/RDP 与 AI 助手共用同一窗口，Go + Viva 构建，无 WebView |
 | [NyaTerm](https://nyaterm.app) | 现代远程终端工作区，集成 SSH、Telnet、串口、SFTP、RDP/VNC 会话、隧道与内置 AI 助手 |
 | [Pebrel](https://github.com/Kuddev/pebrel) | AI 原生 GPU 加速终端模拟器，集成 SSH、持久会话、分屏与 AI CLI 工作流 |
 | [Rscoop](https://github.com/BoxMiao007/Rscoop) | Scoop 的桌面 GUI，支持系统代理自动检测；无需终端即可搜索、安装、更新和管理 Windows 软件包 |
