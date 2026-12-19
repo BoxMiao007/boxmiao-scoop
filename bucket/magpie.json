@@ -1,6 +1,6 @@
 {
     "##": "上游仅发布未签名的独立 exe，资源名不含版本号；发布页同时提供 SHA256SUMS，hash 按架构逐行匹配。",
-    "version": "0.1.6824",
+    "version": "0.1.6842",
     "description": "本地 AI 网关：为 Codex、Claude Code 等编码 Agent 统一分配模型与账号，额度用尽自动切换",
     "homepage": "https://usemagpie.ai",
     "license": "MIT",
@@ -10,8 +10,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/yetone/magpie/releases/download/v0.1.6824/magpie-windows-amd64.exe#/magpie.exe",
-            "hash": "55f8aa410f9ab474d1aa98e4e7a623a02e9262f680936ba1caf91f90d9592a28"
+            "url": "https://github.com/yetone/magpie/releases/download/v0.1.6842/magpie-windows-amd64.exe#/magpie.exe",
+            "hash": "488a495b22bf2d3c80760859081c3d8fcac46af8a7ee9b388b1ab9e675c129ea"
         }
     },
     "bin": "magpie.exe",
