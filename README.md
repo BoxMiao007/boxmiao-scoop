@@ -77,7 +77,7 @@ scoop uninstall cloakbrowser
 | 应用 | 说明 |
 |------|------|
 | [PhotoCraft](https://getartcraft.com/apps/photocraft) | 开源、纯 Rust 重写的 Photoshop 替代品，支持图层、蒙版、调整图层、文字与真实 PSD 文件 |
-| [Photon Studio](https://tenzen.studio/photon/) | 免费的全功能 Photoshop 替代品，支持 PSD/PSB、RAW 处理与本地 AI 功能 |
+
 | [Serpent](https://serpent.dolag.work) | 开源数字资产管理软件，面向游戏美术、影视后期与平面/动态图形设计 |
 
 ### 系统工具
