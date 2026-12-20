@@ -1,12 +1,12 @@
 {
-    "version": "0.1.92",
+    "version": "0.1.93",
     "description": "免费的全功能 Photoshop 替代品，支持 PSD/PSB、RAW 处理与本地 AI 功能",
     "homepage": "https://tenzen.studio/photon/",
     "license": "Proprietary",
     "architecture": {
         "64bit": {
-            "url": "https://downloads.tenzen.studio/photon/stable/win32/0.1.92/Photon-Studio-0.1.92-win-x64.exe#/dl.7z",
-            "hash": "3e151e973e5d0fbeb89013d4d9ba25873bc706d0882b9f5beca7161fea2883f7"
+            "url": "https://downloads.tenzen.studio/photon/stable/win32/0.1.93/Photon-Studio-0.1.93-win-x64.exe#/dl.7z",
+            "hash": "f4fa487e82c5dce41d3db6fded8bb7391898b0005f9b12923490629707a8105a"
         }
     },
     "installer": {
