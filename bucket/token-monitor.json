@@ -1,13 +1,13 @@
 {
-    "version": "0.110.0",
+    "version": "0.111.0",
     "description": "本地优先的桌面小组件，汇总 40 余个 AI 编程工具的 Token 用量、费用与额度",
     "homepage": "https://github.com/Javis603/token-monitor",
     "license": "MIT",
     "notes": "Scoop 解包安装官方 NSIS 安装包，而不是便携单文件。请用 scoop update 升级；应用内更新会安装到 Scoop 目录之外。",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Javis603/token-monitor/releases/download/v0.110.0/Token-Monitor-Setup-0.110.0.exe#/dl.7z",
-            "hash": "9b4e512222ae87c214b426fed7e601ac4bdd5c5d825c1b30a60eaba7a6c911b0",
+            "url": "https://github.com/Javis603/token-monitor/releases/download/v0.111.0/Token-Monitor-Setup-0.111.0.exe#/dl.7z",
+            "hash": "a2170de0bd5eff67041fd899ab36ba18d53baafc77b26f86934e2c1222dc23a9",
             "pre_install": [
                 "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
                 "Remove-Item \"$dir\\`$*\", \"$dir\\Uninstall*\" -Recurse -Force -ErrorAction SilentlyContinue"
