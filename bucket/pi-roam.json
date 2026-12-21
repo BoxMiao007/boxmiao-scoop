@@ -1,0 +1,88 @@
+{
+    "##": "上游 Windows 仅提供 PowerShell 安装脚本（无桌面端），从 dl.earendil.com/pi-roam/stable 下载三组独立压缩包并拼装：pi-roam 主程序、自带 node 运行时、各平台 pi-env 守护进程。version 取 stable manifest 的 build 时间戳；checkver 从 manifest 提取 node、esbuild 与 piEnv 版本，供 autoupdate 拼接各分片文件名。按仓库约定不含 ARM 分片（SSH 主机在 Windows 上尚未支持）。",
+    "version": "202612211633",
+    "description": "Pi Roam 服务端（Alpha）：在本机运行个人 Pi 服务器，通过浏览器使用并与他人共享 agent 应用",
+    "homepage": "https://pi.dev/roam",
+    "license": "MIT",
+    "notes": [
+        "仅含服务端，无 Windows 桌面端；Windows 版仍处于 Alpha，vault 密钥未加密，仅靠用户配置目录权限保护。",
+        "运行 pi-roam 启动后台服务并打开输出的私人链接；pi-roam stop 停止服务，pi-roam status 查看状态。",
+        "数据保存在 %LOCALAPPDATA%\\Pi，配置在 %USERPROFILE%\\.config\\pi，卸载不会删除。",
+        "升级前请先执行 pi-roam stop，避免旧版本进程占用文件；升级后执行 pi-roam restart。"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": [
+                "https://dl.earendil.com/pi-roam/stable/files/pi-roam-202612211633.tar.gz#/pi-roam-download.bin",
+                "https://dl.earendil.com/pi-roam/stable/files/node-v26.15.1-esbuild-0.28.2-windows-x64.tar.gz",
+                "https://dl.earendil.com/pi-roam/stable/files/pi-env-1.10.0-build.202612211633-windows-x64.tar.gz",
+                "https://dl.earendil.com/pi-roam/stable/files/pi-env-1.10.0-build.202612211633-linux-x64.tar.gz",
+                "https://dl.earendil.com/pi-roam/stable/files/pi-env-1.10.0-build.202612211633-darwin-x64.tar.gz",
+                "https://dl.earendil.com/pi-roam/stable/files/pi-env-1.10.0-build.202612211633-android-x64.tar.gz"
+            ],
+            "hash": [
+                "2cdf2cf46eb96694ec51419f9534ada349438ea649ede76ee091a9e57dd31c22",
+                "9df2de7a41c2657dce1874d4a574e2349ce6ab2057276194ce8eb8a77259ae96",
+                "1e5808d73a6bf99775b715bd643c275f6e71eaab9713eb28573d29728b14e3fd",
+                "e2b0001a9c69326fdc62dcfbbf41bd8147928091185263be1d7495d945791b5b",
+                "5a67de996022a608f9e6e4fdc2cc8348ea4682da6af1a00e18bc8857f29d091f",
+                "a9c610b47a41695b7388c5a11cbf8a5deab05afab513d951b6523f0b9201a1ad"
+            ]
+        }
+    },
+    "extract_to": [
+        "_node",
+        "_pienv_windows-x64",
+        "_pienv_linux-x64",
+        "_pienv_darwin-x64",
+        "_pienv_android-x64"
+    ],
+    "installer": {
+        "script": [
+            "# pi-roam 分片含 7-Zip 拒绝解包的符号链接，改为不自动解包并用系统 tar 排除符号链接（与上游 install.ps1 一致）",
+            "$tar = Join-Path $env:SystemRoot 'System32\\tar.exe'",
+            "& $tar -xzf \"$dir\\pi-roam-download.bin\" -C \"$dir\" '--exclude=bin/pi-roam' '--exclude=node_modules/@esbuild' '--exclude=node_modules/@earendil-works/pi-env/bin'",
+            "if ($LASTEXITCODE -ne 0) { throw \"pi-roam archive extraction failed: $LASTEXITCODE\" }",
+            "Remove-Item \"$dir\\pi-roam-download.bin\", \"$dir\\bin\" -Recurse -Force -ErrorAction SilentlyContinue",
+            "# 按上游 install.ps1 的目录结构拼装运行时：esbuild 与 pi-env 放到 Pi Roam 查找的位置",
+            "New-Item -ItemType Directory -Force -Path \"$dir\\node\\bin\", \"$dir\\node_modules\\@esbuild\\win32-x64\", \"$dir\\node_modules\\@earendil-works\\pi-env\\bin\" | Out-Null",
+            "Move-Item \"$dir\\_node\\bin\\node.exe\" \"$dir\\node\\bin\\node.exe\"",
+            "Move-Item \"$dir\\_node\\LICENSE\" \"$dir\\node\\LICENSE\"",
+            "Move-Item \"$dir\\_node\\bin\\esbuild.exe\" \"$dir\\node_modules\\@esbuild\\win32-x64\\esbuild.exe\"",
+            "foreach ($platform in @('windows-x64', 'linux-x64', 'darwin-x64', 'android-x64')) {",
+            "    Move-Item \"$dir\\_pienv_$platform\\pi-env-$platform\" \"$dir\\node_modules\\@earendil-works\\pi-env\\bin\\pi-env-$platform\"",
+            "}",
+            "Remove-Item \"$dir\\_node\", \"$dir\\_pienv_*\" -Recurse -Force",
+            "Set-Content -Path \"$dir\\pi-roam.cmd\" -Encoding Ascii -Value @(",
+            "    '@echo off',",
+            "    'setlocal DisableDelayedExpansion',",
+            "    '\"%~dp0node\\bin\\node.exe\" \"%~dp0node_modules\\@earendil-works\\pi-roam\\dist\\pi-roam.js\" %*',",
+            "    'exit /b %errorlevel%'",
+            ")"
+        ]
+    },
+    "bin": "pi-roam.cmd",
+    "pre_uninstall": [
+        "$stop = Join-Path $dir 'pi-roam.cmd'",
+        "if (Test-Path $stop) { & $stop stop *> $null }"
+    ],
+    "checkver": {
+        "url": "https://dl.earendil.com/pi-roam/stable/manifest.json",
+        "script": "$m = Invoke-RestMethod 'https://dl.earendil.com/pi-roam/stable/manifest.json'; $n = $m.pieces.node.'windows-x64'.file; if ($n -notmatch '^node-(v[\\d.]+)-esbuild-(\\d[\\d.]*)-windows-x64\\.tar\\.gz$') { throw \"unexpected node asset: $n\" }; \"$($m.build) $($Matches[1]) $($Matches[2]) $($m.piEnv)\"",
+        "regex": "^(?<version>\\d{12}) (?<node>v[\\d.]+) (?<esbuild>[\\d.]+) (?<pienv>[\\d.]+-build\\.\\d{12})$"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": [
+                    "https://dl.earendil.com/pi-roam/stable/files/pi-roam-$version.tar.gz#/pi-roam-download.bin",
+                    "https://dl.earendil.com/pi-roam/stable/files/node-$matchNode-esbuild-$matchEsbuild-windows-x64.tar.gz",
+                    "https://dl.earendil.com/pi-roam/stable/files/pi-env-$matchPienv-windows-x64.tar.gz",
+                    "https://dl.earendil.com/pi-roam/stable/files/pi-env-$matchPienv-linux-x64.tar.gz",
+                    "https://dl.earendil.com/pi-roam/stable/files/pi-env-$matchPienv-darwin-x64.tar.gz",
+                    "https://dl.earendil.com/pi-roam/stable/files/pi-env-$matchPienv-android-x64.tar.gz"
+                ]
+            }
+        }
+    }
+}
