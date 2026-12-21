@@ -1,0 +1,41 @@
+{
+    "##": "上游没有 GitHub Release，构建发布在 build.stencil.so：下载链接带每次构建的 id，不是纯版本号地址。checkver 从 latest API 同时取版本号与构建 id，autoupdate 用 $matchBuild 拼出下载链接；hash 取自按版本可查询的 API 的 $.file.sha256。zip 根目录为 tern，解包后直接得到便携程序。",
+    "version": "1.0.1",
+    "description": "Rust 原生终端工作区：会话跨窗口与重启保留，集成分屏、文件/Git/浏览器块与 AI 助手，无 WebView",
+    "homepage": "https://stencil.so/tern",
+    "license": "MIT",
+    "notes": [
+        "便携版：命令行入口 tern.com 对应终端命令 tern，快捷方式指向 GUI 版 tern.exe。",
+        "设置与插件保存在 %APPDATA%\\Tern，会话状态与日志在 %LOCALAPPDATA%\\Tern，卸载时不会自动删除。",
+        "应用内自动更新会替换 Scoop 目录中的程序文件，Scoop 记录的版本不会同步；请关闭自动更新，改用 scoop update tern 升级。"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://build.stencil.so/d/tern/20261220-234644-5803524/Tern-1.0.1-windows-x86_64.zip",
+            "hash": "f032313b66b5f077ed94799463408411710fc20b4e40241dfde5e30527122ac0"
+        }
+    },
+    "extract_dir": "tern",
+    "bin": "tern.com",
+    "shortcuts": [
+        [
+            "tern.exe",
+            "Tern"
+        ]
+    ],
+    "checkver": {
+        "url": "https://build.stencil.so/api/products/tern/latest/windows-x86_64?channel=stable",
+        "regex": "\"build\":\\{\"id\":\"(?<build>[^\"]+)\"[^}]*?\"version\":\"(?<version>[^\"]+)\""
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://build.stencil.so/d/tern/$matchBuild/Tern-$version-windows-x86_64.zip",
+                "hash": {
+                    "url": "https://build.stencil.so/api/products/tern/versions/$version/windows-x86_64",
+                    "jsonpath": "$.file.sha256"
+                }
+            }
+        }
+    }
+}
