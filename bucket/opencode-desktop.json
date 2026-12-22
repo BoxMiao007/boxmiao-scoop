@@ -1,13 +1,13 @@
 {
     "##": "上游 exe 已改为自定义安装器（内嵌 tar.zst 并注册开始菜单、卸载项与 URL 协议），Scoop 改用官方便携 zip；pre_install 为应用容器授予读取权限，供内置浏览器沙箱使用。checkver 使用 releases 页面而非 releases.atom：上游会先打 git tag 再发版，atom feed 会把仅有 tag、尚未发布的版本（如 v2.2.7）也列出来，导致 autoupdate 去下载 opencode.ai 上还不存在的二进制而 404。releases 页面只列已正式发布的版本。下载源 opencode.ai/files/bin/$version/ 比 GitHub release 下载稳定，hash 取自官方更新接口。",
-    "version": "2.6.6",
+    "version": "2.6.7",
     "description": "Desktop app for OpenCode, the open source AI coding agent",
     "homepage": "https://opencode.ai",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://opencode.ai/files/bin/2.6.6/opencode-desktop-win-x64.zip",
-            "hash": "0f64d725b9bedf221493f6dc077d67859645c958e44028f97246746d2bc78995"
+            "url": "https://opencode.ai/files/bin/2.6.7/opencode-desktop-win-x64.zip",
+            "hash": "c5194e0850742c79403496af2f9c116312911678e1f84b6eb7aca7bb115ad5f8"
         }
     },
     "pre_install": "& \"$env:SystemRoot\\System32\\icacls.exe\" \"$dir\" /grant '*S-1-15-2-2:(OI)(CI)(RX)'",
