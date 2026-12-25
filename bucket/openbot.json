@@ -1,13 +1,13 @@
 {
-    "version": "0.96.4",
+    "version": "0.96.5",
     "description": "本地优先的持久化 AI 智能体桌面工作台，为 Codex、Claude Code、Grok、OpenCode、Gemini 等 Agent 提供独立工作区、任务队列、文件传输与内置浏览器控制",
     "homepage": "https://openbot.run/",
     "license": "PolyForm Noncommercial 1.0.0",
     "notes": "非商业许可，仅限非商业用途。Agent 默认以完全访问权限运行（danger-full-access、approvalPolicy: never），请仅运行可信任务。",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/nightly-labs/openbot/releases/download/v0.96.4/OpenBot-0.96.4-x64.exe#/dl.7z",
-            "hash": "f51252897204812ec89c77756fb6863a29b79f6d6ff1413aaa624f3295d69d28"
+            "url": "https://github.com/nightly-labs/openbot/releases/download/v0.96.5/OpenBot-0.96.5-x64.exe#/dl.7z",
+            "hash": "126e09b37cfbee93f25a2f71ab7603c6a81cf551bcfd8ec1a046f1fbdbd78384"
         }
     },
     "installer": {
