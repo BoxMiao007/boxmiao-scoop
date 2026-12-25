@@ -1,6 +1,6 @@
 {
     "##": "上游 Windows 仅提供 PowerShell 安装脚本（无桌面端），从 dl.earendil.com/pi-roam/stable 下载三组独立压缩包并拼装：pi-roam 主程序、自带 node 运行时、各平台 pi-env 守护进程。version 取 stable manifest 的 build 时间戳；checkver 从 manifest 提取 node、esbuild 与 piEnv 版本，供 autoupdate 拼接各分片文件名。按仓库约定不含 ARM 分片（SSH 主机在 Windows 上尚未支持）。",
-    "version": "202612211633",
+    "version": "202612251826",
     "description": "Pi Roam 服务端（Alpha）：在本机运行个人 Pi 服务器，通过浏览器使用并与他人共享 agent 应用",
     "homepage": "https://pi.dev/roam",
     "license": "MIT",
@@ -13,20 +13,20 @@
     "architecture": {
         "64bit": {
             "url": [
-                "https://dl.earendil.com/pi-roam/stable/files/pi-roam-202612211633.tar.gz#/pi-roam-download.bin",
+                "https://dl.earendil.com/pi-roam/stable/files/pi-roam-202612251826.tar.gz#/pi-roam-download.bin",
                 "https://dl.earendil.com/pi-roam/stable/files/node-v26.15.1-esbuild-0.28.2-windows-x64.tar.gz",
-                "https://dl.earendil.com/pi-roam/stable/files/pi-env-1.10.0-build.202612211633-windows-x64.tar.gz",
-                "https://dl.earendil.com/pi-roam/stable/files/pi-env-1.10.0-build.202612211633-linux-x64.tar.gz",
-                "https://dl.earendil.com/pi-roam/stable/files/pi-env-1.10.0-build.202612211633-darwin-x64.tar.gz",
-                "https://dl.earendil.com/pi-roam/stable/files/pi-env-1.10.0-build.202612211633-android-x64.tar.gz"
+                "https://dl.earendil.com/pi-roam/stable/files/pi-env-1.12.0-build.202612251826-windows-x64.tar.gz",
+                "https://dl.earendil.com/pi-roam/stable/files/pi-env-1.12.0-build.202612251826-linux-x64.tar.gz",
+                "https://dl.earendil.com/pi-roam/stable/files/pi-env-1.12.0-build.202612251826-darwin-x64.tar.gz",
+                "https://dl.earendil.com/pi-roam/stable/files/pi-env-1.12.0-build.202612251826-android-x64.tar.gz"
             ],
             "hash": [
-                "2cdf2cf46eb96694ec51419f9534ada349438ea649ede76ee091a9e57dd31c22",
+                "b69a0d18d857765331dd8b400cf1a202bb94a198bf40f7af49f1339801846d09",
                 "9df2de7a41c2657dce1874d4a574e2349ce6ab2057276194ce8eb8a77259ae96",
-                "1e5808d73a6bf99775b715bd643c275f6e71eaab9713eb28573d29728b14e3fd",
-                "e2b0001a9c69326fdc62dcfbbf41bd8147928091185263be1d7495d945791b5b",
-                "5a67de996022a608f9e6e4fdc2cc8348ea4682da6af1a00e18bc8857f29d091f",
-                "a9c610b47a41695b7388c5a11cbf8a5deab05afab513d951b6523f0b9201a1ad"
+                "3097bce2caa8d9b0ed15b88f03e3b96085bc7e5efa936cafa6e37dbbd8e1a6cd",
+                "5090ed977ab3f19048a67545edac188b574af3f74d3e2d03eee02c1e45fa971d",
+                "ee6b3031589c4e0b2240320ff829fa35128083244d91eea4770a72a038e0f2be",
+                "7630dd7c70bd63b1ee250e586b2fafca572f8bf785357c5e0a0365cd01aac767"
             ]
         }
     },
