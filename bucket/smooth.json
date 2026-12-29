@@ -1,6 +1,6 @@
 {
     "##": "上游只提供单文件便携 exe（smooth.exe 为 x64，smooth-arm64.exe 按本仓库规范忽略），每版 release 附 SHA256SUMS.txt 用于自动提取哈希。程序需 Windows 11；内置更新会就地替换 exe，建议关闭后改用 scoop update。",
-    "version": "0.6.0",
+    "version": "0.7.0",
     "description": "用 Rust 编写的 Windows 11 桌面外壳：玻璃质感浮动栏、动态胶囊、开始菜单、Alt+Tab 与快捷设置，可替代系统任务栏（早期版本）",
     "homepage": "https://github.com/fursonek/smooth",
     "license": "GPL-3.0-only",
@@ -11,8 +11,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/fursonek/smooth/releases/download/v0.6.0/smooth.exe",
-            "hash": "bf679294d0c67624f6a3b18cb7696f0d0abe8dab573194613a09f0adfe42cfc8"
+            "url": "https://github.com/fursonek/smooth/releases/download/v0.7.0/smooth.exe",
+            "hash": "dcbb0c4dc8d864153b49f0e3a85cb63f473572319c9c99ae9291115caeb0af07"
         }
     },
     "bin": "smooth.exe",
