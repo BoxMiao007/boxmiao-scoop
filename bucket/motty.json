@@ -1,6 +1,6 @@
 {
     "##": "基于上游官方 scoop-bucket 清单（t8y2/scoop-bucket/motty.json）：用便携 zip，motty-data 由 Scoop persist 跨版本保留；按本仓库规范仅保留 x64，并补 bin 便于从命令行启动。",
-    "version": "0.5.19",
+    "version": "0.5.20",
     "description": "原生 SSH 客户端：终端、SFTP、端口转发、VNC/RDP 与 AI 助手共用同一窗口，Go + Viva 构建，无 WebView",
     "homepage": "https://motty.page",
     "license": "Apache-2.0",
@@ -10,8 +10,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/t8y2/motty/releases/download/v0.5.19/motty-0.5.19-windows-amd64.zip",
-            "hash": "5637f986e2f20f097d072643bec5c7fec72a07c036c6cb9b5fa4836bb51d1ef1"
+            "url": "https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-windows-amd64.zip",
+            "hash": "527296a38d540b36547396a8942447df5ae43b61b6c4bbc4458a64a9174885b2"
         }
     },
     "bin": "motty.exe",
