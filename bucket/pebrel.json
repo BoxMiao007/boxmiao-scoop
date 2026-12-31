@@ -1,13 +1,13 @@
 {
-    "version": "2.7.2",
+    "version": "2.7.3",
     "description": "AI 原生 GPU 加速终端模拟器，集成 SSH、持久会话、分屏与 AI CLI 工作流",
     "homepage": "https://github.com/Kuddev/pebrel",
     "license": "GPL-3.0-only",
     "notes": "便携版。exe 未签名，首次运行可能触发 SmartScreen，选择「更多信息 → 仍要运行」。配置保存在 %APPDATA%\\Pebrel\\pebrel.lua，可运行 pebrel config init 生成模板。",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Kuddev/pebrel/releases/download/v2.7.2/Pebrel-v2.7.2-windows-x64.zip",
-            "hash": "f44abd86e33577cf2652476b59c403615e498317fb61cb5af5914667b27dae37"
+            "url": "https://github.com/Kuddev/pebrel/releases/download/v2.7.3/Pebrel-v2.7.3-windows-x64.zip",
+            "hash": "33d6dfcf434b9e7afd6ab4969ab5adc920fbada90caf8bd462b6db1a9aa2079c"
         }
     },
     "bin": "pebrel.exe",
